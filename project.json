@@ -1,0 +1,12 @@
+{
+  "slug": "tile-coverage",
+  "title": "Sampling a repeating pattern",
+  "heading": "144 samples, only 16 positions",
+  "tag": "Imaging  /  Spatial sampling",
+  "deck": "A regular sampling grid can miss most of a repeating pattern. Change the step or the shape of the grid. The sample budget stays fixed at 144.",
+  "credit": "Aibo Ge · A geometric model of sampling on a periodic grid. All patterns are generated in the browser.",
+  "scripts": [
+    "coverage.js",
+    "demo/view.js"
+  ]
+}

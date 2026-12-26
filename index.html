@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Sampling a repeating pattern | Aibo Ge</title>
+<style>html{color-scheme:dark;background:#0d100f;color:white}body{margin:0;padding:clamp(16px,5vw,64px)}</style>
+</head><body>
+<!-- start case -->
+<style>/* The same component runs in a standalone file and inside the project explorer. */
+.lab {
+  --ink: #eff5ef;
+  --dull: #b3c0b8;
+  --mint: #acf0c5;
+  --gold: #f1bf8c;
+  --sky: #a3cdff;
+  --line: #344239;
+  --dim: #1f2b25;
+  --code: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+  font:
+    16px/1.55 "Instrument Sans",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  color: var(--ink);
+  max-width: 1100px;
+  margin: 0 auto 44px;
+  overflow-wrap: anywhere;
+}
+.lab * {
+  box-sizing: border-box;
+}
+.lab h1,
+.lab h2,
+.lab p,
+.lab figure {
+  margin: 0;
+}
+.lab h1 {
+  font-size: clamp(2.15rem, 4.6vw, 3.9rem);
+  font-weight: 580;
+  line-height: 1.07;
+  letter-spacing: -0.052em;
+  margin: 10px 0 14px;
+  text-wrap: balance;
+}
+.lab .lead {
+  font-size: clamp(1rem, 1.5vw, 1.15rem);
+  line-height: 1.55;
+  max-width: 74ch;
+  color: #c1cfc5;
+}
+.lab .over,
+.lab .stamp,
+.lab .small,
+.lab .cap,
+.lab .hint {
+  font: 0.78rem/1.55 var(--code);
+  color: var(--dull);
+}
+.lab .over {
+  color: var(--mint);
+}
+.lab .experiment-box {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+  background: #121916;
+  margin: 26px 0 0;
+}
+.lab .topline {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  padding: 12px 20px;
+  background: #18201c;
+}
+.lab .topline h2 {
+  font-size: 1.05rem;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+  font-weight: 560;
+}
+.lab .surface {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(236px, 29%);
+  align-items: stretch;
+}
+.lab .visual {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  padding: clamp(16px, 3vw, 32px);
+  min-width: 0;
+  background: #101613;
+}
+.lab .dash {
+  display: grid;
+  gap: 19px;
+  align-content: center;
+  padding: 20px 22px;
+  border-left: 1px solid var(--line);
+}
+.lab .dash label,
+.lab .label {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0 0 7px;
+  font-weight: 520;
+  font-size: 0.93rem;
+}
+.lab .dash output,
+.lab .label output {
+  font: 0.88rem var(--code);
+  color: var(--mint);
+}
+.lab input[type="range"] {
+  width: 100%;
+  margin: 0;
+  accent-color: var(--mint);
+  height: 24px;
+  display: block;
+  cursor: pointer;
+}
+.lab select,
+.lab button,
+.lab .button {
+  border: 1px solid #44564b;
+  color: var(--ink);
+  background: #18211c;
+  border-radius: 4px;
+  cursor: pointer;
+  font: 0.83rem/1.35 var(--code);
+  padding: 9px 11px;
+  min-height: 39px;
+}
+.lab select {
+  width: 100%;
+  font-size: 0.89rem;
+}
+.lab .options {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.lab .options button {
+  flex: 1 0 auto;
+}
+.lab button:hover,
+.lab select:hover,
+.lab .button:hover {
+  border-color: var(--mint);
+}
+.lab button[aria-pressed="true"] {
+  border-color: var(--mint);
+  background: #20392b;
+  color: var(--mint);
+}
+.lab button.cta {
+  background: var(--mint);
+  border-color: var(--mint);
+  color: #0c2317;
+  font-weight: 600;
+}
+.lab button.cta:hover {
+  background: #d9ffe7;
+}
+.lab :focus-visible {
+  outline: 2px solid var(--sky);
+  outline-offset: 3px;
+}
+.lab .metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+  background: #151e19;
+}
+.lab .metrics > div {
+  padding: 14px 20px;
+}
+.lab .metrics > div + div {
+  border-left: 1px solid var(--line);
+}
+.lab strong,
+.lab b {
+  font-weight: 590;
+}
+.lab .metrics strong {
+  font: 500 clamp(1.4rem, 2.5vw, 2rem) / 1.35 var(--code);
+  display: block;
+  letter-spacing: -0.045em;
+  color: var(--mint);
+}
+.lab .metrics > div:nth-child(2) strong {
+  color: var(--gold);
+}
+.lab .metrics span {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--dull);
+}
+.lab .plot {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  font-family: var(--code);
+}
+.lab .yellow {
+  color: var(--gold);
+}
+.lab .green {
+  color: var(--mint);
+}
+.lab .notes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 44px;
+  margin-top: 32px;
+}
+.lab .notes h2,
+.lab details summary {
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+  font-weight: 570;
+  line-height: 1.35;
+  margin: 0 0 8px;
+}
+.lab .notes p,
+.lab details p,
+.lab .explain {
+  color: #bfcac2;
+  line-height: 1.65;
+}
+.lab .explain {
+  font-size: 0.93rem;
+  margin: 12px 0;
+}
+.lab details {
+  margin: 25px 0;
+  padding: 17px 0 10px;
+  border-block: 1px solid var(--line);
+}
+.lab summary {
+  cursor: pointer;
+}
+.lab details p {
+  max-width: 86ch;
+  margin: 10px 0;
+}
+.lab .credit {
+  margin-top: 24px;
+  padding-top: 15px;
+  border-top: 1px solid var(--line);
+  color: var(--dull);
+  font: 0.78rem/1.6 var(--code);
+}
+.lab a {
+  color: var(--mint);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.lab .tablebox {
+  overflow-x: auto;
+}
+.lab table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--code);
+  font-size: 0.84rem;
+}
+.lab td,
+.lab th {
+  text-align: right;
+  padding: 9px 6px;
+  border-bottom: 1px solid var(--line);
+}
+.lab th {
+  color: var(--dull);
+  font-weight: 400;
+}
+.lab td:first-child,
+.lab th:first-child {
+  text-align: left;
+}
+.lab .note {
+  font-size: 0.87rem;
+  color: var(--dull);
+  line-height: 1.45;
+}
+.lab [hidden] {
+  display: none !important;
+}
+@media (max-width: 820px) {
+  .lab .surface {
+    grid-template-columns: 1fr;
+  }
+  .lab .dash {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--line);
+    border-left: 0;
+    padding: 16px;
+    gap: 15px;
+  }
+  .lab .wide {
+    grid-column: 1/-1;
+  }
+  .lab .notes {
+    gap: 24px;
+    grid-template-columns: 1fr;
+  }
+  .lab .topline {
+    padding: 12px 15px;
+  }
+  .lab .metrics > div {
+    padding: 10px;
+  }
+  .lab .stamp {
+    font-size: 0.68rem;
+    text-align: right;
+  }
+  .lab .metrics span {
+    font-size: 0.78rem;
+  }
+  .lab .visual {
+    gap: 10px;
+  }
+  .lab select {
+    font-size: 16px;
+  }
+}
+@media (max-width: 520px) {
+  .lab .metrics strong {
+    font-size: clamp(1rem, 4.6vw, 1.35rem);
+  }
+  .lab .metrics > div {
+    padding: 11px 8px;
+  }
+  .lab .visual {
+    padding: 15px 12px;
+  }
+  .lab .dash {
+    padding: 14px 12px;
+    gap: 14px 12px;
+  }
+  .lab .dash button,
+  .lab .button {
+    padding: 9px 7px;
+    font-size: 0.78rem;
+  }
+  .lab .topline {
+    flex-wrap: wrap;
+    gap: 3px 8px;
+  }
+  .lab table {
+    font-size: 0.74rem;
+  }
+  .lab .small,
+  .lab .hint,
+  .lab .cap {
+    font-size: 0.72rem;
+  }
+  .lab .notes {
+    margin-top: 24px;
+  }
+}
+@media print {
+  .lab {
+    break-inside: auto;
+    print-color-adjust: exact;
+  }
+  .lab button.cta {
+    display: none;
+  }
+  .lab .experiment-box {
+    break-inside: avoid;
+  }
+}
+.lab #pattern {
+  max-width: 740px;
+}</style>
+<article class="lab" aria-labelledby="case-title">
+<header><p class="over">Imaging  /  Spatial sampling</p><h1 id="case-title">144 samples, only 16 positions</h1><p class="lead">A regular sampling grid can miss most of a repeating pattern. Change the step or the shape of the grid. The sample budget stays fixed at 144.</p></header>
+<noscript>Please enable JavaScript for the interactive experiment. The study notes below are static.</noscript>
+<section class="experiment-box" aria-labelledby="sampling">
+  <div class="topline">
+    <h2 id="sampling">Sample grid and tile coverage</h2>
+    <span class="stamp">12 × 12 repeating tile</span>
+  </div>
+  <div class="surface">
+    <div class="visual">
+      <svg
+        viewBox="0 0 640 280"
+        id="pattern"
+        class="plot"
+        role="img"
+        aria-label="Pattern sampled on a lattice"
+      ></svg>
+      <p class="cap">
+        <span class="green">■ New position</span> &nbsp;
+        <span class="yellow">■ Repeat</span> &nbsp; □ Unseen
+      </p>
+    </div>
+    <div class="dash">
+      <div class="wide">
+        <label for="shape">Rows × columns</label
+        ><select id="shape">
+          <option value="12">12 × 12</option>
+          <option value="9">9 × 16</option>
+          <option value="6">6 × 24</option>
+          <option value="4">4 × 36</option>
+        </select>
+      </div>
+      <div>
+        <label for="step">Step <output id="stride"></output></label
+        ><input id="step" type="range" min="1" max="12" value="3" />
+      </div>
+      <div>
+        <label for="origin">Origin <output id="shift"></output></label
+        ><input id="origin" type="range" min="0" max="11" value="0" />
+      </div>
+      <button id="reset" class="wide">Reset grid</button>
+    </div>
+  </div>
+  <div class="metrics" aria-live="polite">
+    <div><span>Unique cells</span><strong id="unique"></strong></div>
+    <div><span>Repeats</span><strong id="duplicates"></strong></div>
+    <div><span>Coverage</span><strong id="share"></strong></div>
+  </div>
+</section>
+<p class="explain" id="conclusion"></p>
+<div class="notes">
+  <section>
+    <h2>One step makes a difference</h2>
+    <p>
+      Start at zero with step three. Along one axis the samples visit 0, 3, 6
+      and 9 before returning to zero. Four positions on each axis yield just 16
+      distinct pairs. Try step five. It visits every position before the cycle
+      repeats.
+    </p>
+  </section>
+  <section>
+    <h2>Why moving the grid matters</h2>
+    <p>
+      Shift the origin by one cell. The hit count is unchanged, yet a different
+      subset of the pattern is visible. A short cycle can make a regular survey
+      blind to entire regions, even with a large number of samples.
+    </p>
+  </section>
+</div>
+<details>
+  <summary>Counting rule and assumptions</summary>
+  <p>
+    For period p and step s, a coordinate repeats after L = p / gcd(p, s) steps.
+    An r by c rectangular grid therefore sees min(r, L) × min(c, L) positions.
+    This model assumes point samples, integer translations and a perfectly
+    periodic pattern. It counts observed locations and does not estimate
+    reconstruction quality.
+  </p>
+</details>
+<p class="credit">Aibo Ge · A geometric model of sampling on a periodic grid. All patterns are generated in the browser.</p>
+</article>
+<script>
+(() => {
+"use strict";
+const DATA = {};
+const $ = id => document.getElementById(id);
+const write = (id, value) => { $(id).textContent = value; };
+const fmt = (x, n=2) => x.toFixed(n).replace('-', '−');
+const pressed = (group, key) => {
+  for (const b of $(group).querySelectorAll('button'))
+    b.setAttribute('aria-pressed', String(b.value === String(key)));
+};
+/* A camera samples an infinite plane with a repeating square motif. */
+const Coverage = (() => {
+  function gcd(a, b) {
+    while (b) [a, b] = [b, a % b];
+    return a;
+  }
+  function sample({
+    period = 12,
+    rows = 12,
+    cols = 12,
+    step = 3,
+    offset = 0,
+  } = {}) {
+    for (const x of [period, rows, cols, step]) {
+      if (!Number.isInteger(x) || x < 1 || x > 256)
+        throw new RangeError("Choose an integer from 1 to 256");
+    }
+    if (!Number.isSafeInteger(offset) || Math.abs(offset) > 10000)
+      throw new RangeError("Invalid origin");
+    const wrap = (x) => ((x % period) + period) % period;
+    const counts = new Uint32Array(period * period),
+      visits = [];
+    for (let j = 0; j < rows; j++)
+      for (let i = 0; i < cols; i++) {
+        const x = wrap(offset + i * step),
+          y = wrap(offset + j * step);
+        const index = y * period + x;
+        visits.push({ x: i, y: j, index, first: counts[index] === 0 });
+        counts[index]++;
+      }
+    const cycle = period / gcd(period, step);
+    const unique = Math.min(rows, cycle) * Math.min(cols, cycle);
+    return { cycle, unique, counts, visits };
+  }
+  return { sample };
+})();
+if (typeof module !== "undefined") module.exports = Coverage;
+function render() {
+  const rows = +$("shape").value,
+    cols = 144 / rows,
+    step = +$("step").value,
+    offset = +$("origin").value;
+  const r = Coverage.sample({ rows, cols, step, offset });
+  const block = (x, y, p, color) =>
+    `<rect x="${x}" y="${y}" width="${p - 1.7}" height="${p - 1.7}" rx="1" fill="${color}"/>`;
+  const mint = "#a3edbd",
+    amber = "#efb980",
+    empty = "#344138";
+  let html =
+    '<g fill="#cfdbd3" font-size="18"><text x="26" y="25">Sample order</text><text x="370" y="25">Observed positions</text></g>';
+  const pitch = Math.min(18, 284 / cols);
+  for (const t of r.visits)
+    html += block(
+      144 + (t.x - cols / 2) * pitch,
+      160 + (t.y - rows / 2) * pitch,
+      pitch,
+      t.first ? mint : amber,
+    );
+  r.counts.forEach((n, i) => {
+    html += block(
+      370 + (i % 12) * 18,
+      52 + Math.floor(i / 12) * 18,
+      18,
+      n ? mint : empty,
+    );
+  });
+  $("pattern").innerHTML = html;
+  $("pattern").setAttribute(
+    "aria-label",
+    r.unique + " distinct cells reached by 144 samples",
+  );
+  write("unique", r.unique);
+  write("duplicates", 144 - r.unique);
+  write("share", fmt(r.unique / 1.44, 1) + "%");
+  write("stride", step);
+  write("shift", offset);
+  write(
+    "conclusion",
+    `Each axis repeats after ${r.cycle} step${r.cycle === 1 ? "" : "s"}. This grid covers ${Math.min(rows, r.cycle)} distinct rows and ${Math.min(cols, r.cycle)} distinct columns.`,
+  );
+}
+for (const k of ["step", "origin", "shape"]) $(k).oninput = render;
+$("reset").onclick = () => {
+  $("step").value = 3;
+  $("origin").value = 0;
+  $("shape").value = 12;
+  render();
+};
+render();
+})();
+</script>
+<!-- end case -->
+</body></html>
